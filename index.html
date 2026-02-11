@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Production Scheduling & Lead-Time Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🏭 Production Scheduling & Lead-Time Calculator</h1>
+            <p class="subtitle">Optimize your manufacturing workflow</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Resources Section -->
+            <section class="section resources-section">
+                <div class="section-header">
+                    <h2>📊 Resources & Capacity</h2>
+                    <button class="btn btn-primary" id="addResourceBtn">+ Add Resource</button>
+                </div>
+                <div class="resources-grid" id="resourcesGrid"></div>
+            </section>
+
+            <!-- Jobs Section -->
+            <section class="section jobs-section">
+                <div class="section-header">
+                    <h2>📋 Production Jobs</h2>
+                    <button class="btn btn-primary" id="addJobBtn">+ Add Job</button>
+                </div>
+                <div class="jobs-list" id="jobsList"></div>
+            </section>
+
+            <!-- Schedule Section -->
+            <section class="section schedule-section">
+                <div class="section-header">
+                    <h2>📅 Production Schedule</h2>
+                    <button class="btn btn-secondary" id="generateScheduleBtn">Generate Schedule</button>
+                </div>
+                <div class="schedule-container" id="scheduleContainer">
+                    <p class="empty-state">Click "Generate Schedule" to create a production timeline</p>
+                </div>
+            </section>
+
+            <!-- Lead Times Section -->
+            <section class="section leadtimes-section">
+                <div class="section-header">
+                    <h2>⏱️ Lead Time Analysis</h2>
+                </div>
+                <div class="leadtimes-list" id="leadtimesList"></div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Resource Modal -->
+    <div class="modal" id="resourceModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="resourceModalTitle">Add Resource</h2>
+            <form id="resourceForm">
+                <input type="hidden" id="resourceId">
+                <div class="form-group">
+                    <label for="resourceName">Resource Name *</label>
+                    <input type="text" id="resourceName" required>
+                </div>
+                <div class="form-group">
+                    <label for="resourceType">Type *</label>
+                    <select id="resourceType" required>
+                        <option value="machine">Machine</option>
+                        <option value="workcenter">Work Center</option>
+                        <option value="labor">Labor</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="availableHours">Available Hours/Day *</label>
+                    <input type="number" id="availableHours" min="1" max="24" step="0.5" required>
+                </div>
+                <div class="form-group">
+                    <label for="setupTime">Setup Time (hours) *</label>
+                    <input type="number" id="setupTime" min="0" step="0.5" required>
+                </div>
+                <div class="form-group">
+                    <label for="capacity">Capacity Constraint</label>
+                    <input type="number" id="capacity" min="1" placeholder="Optional">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelResourceBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Job Modal -->
+    <div class="modal" id="jobModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="jobModalTitle">Add Production Job</h2>
+            <form id="jobForm">
+                <input type="hidden" id="jobId">
+                <div class="form-group">
+                    <label for="jobProductName">Product Name *</label>
+                    <input type="text" id="jobProductName" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jobQuantity">Quantity *</label>
+                        <input type="number" id="jobQuantity" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="jobDueDate">Due Date *</label>
+                        <input type="date" id="jobDueDate" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="jobPriority">Priority *</label>
+                    <select id="jobPriority" required>
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                        <option value="urgent">Urgent</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Operations (Routing Steps) *</label>
+                    <div id="operationsContainer"></div>
+                    <button type="button" class="btn btn-secondary btn-small" id="addOperationBtn">+ Add Operation</button>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelJobBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="demo-data.js"></script>
+    <script src="scheduler.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
